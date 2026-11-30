@@ -119,7 +119,7 @@ python sensitivity_validation/sentinel1_summary.py          # -> s1_summary_by_o
 ## 9. Tables
 
 ```
-python analysis/build_tables_and_supplement.py   # -> outputs_v2/tables/table2..table5_*.csv/.md, supplement copies S1-S6
+python analysis/build_tables_and_supplement.py   # -> outputs_v2/tables/table2..table5_*.csv/.md, supplement copies S1_* to S6_*
 python analysis/manuscript_tables_derived.py     # -> outputs_v2/tables/table4_landcover_by_category.csv, table5_residents_svi_by_category.csv, table6_energy_by_category.csv, fig6c_*.csv
 python analysis/refresh_supplement_copies.py     # -> outputs_v2/supplement/S1_* to S9_* (copies of the source outputs)
 ```
@@ -162,34 +162,38 @@ The file names of `outputs_v2/tables/` follow an internal numbering. The table a
 
 ## Sources of the Supplementary Information
 
-| Item | Script | File |
+The labels are those of the Supplementary Information of the paper. The last column gives the file each item comes
+from. Some of these file names keep internal codes (for example `FigS8-1.png` or `S1_...csv`).
+
+| Paper label | Script (and its inputs) | File |
 |---|---|---|
-| Figures S1-1, S1-2 | `final_supp_figures.py s1` | from `reliability_analysis.py` outputs |
-| Figures S2-1, S2-2 | `final_supp_figures.py s2` | annual frequency maps, `check_2023.py` output |
-| Figures S4-1, S4-2 | `final_supp_figures.py s4` | pixel trends, `slope_products_v2.py` outputs |
-| Figure S7-1 | `final_supp_figures.py s7` | `jrc_monthly_frequency.py` outputs |
-| Figures S8-1, S8-2, S8-3 | `final_supp_figures.py s8`, `s1s` | image-validation outputs |
-| Figure S9-1 | `final_supp_figures.py s9` | `both_worsened_tracts.py` output |
-| Table S1-1 | `reliability_analysis.py` | `reliability/reliability_trend_by_state.csv` |
-| Table S1-2 | observed-only and gap-filled runs, `obsonly_compare.py` | `sensitivity/obsonly_vs_filled_summary.csv` |
-| Table S1-3 | `low_obs_year_sensitivity.py` | `sensitivity/low_obs_year_sensitivity.csv` |
-| Table S1-4 | season runs, `season_sensitivity_summary.py` | `sensitivity/season_sensitivity_summary.csv` |
-| Table S1-5 (interpolated days after landfalls) | not produced by these scripts | `supplement/S1_landfall_interpolated_share.csv` |
-| Table S2-1 | `check_2023.py` | `sensitivity/monthly_anomaly_2021_2024.csv` |
-| Table S3-1 | `eha_v2.py`, `summarize_eha.py` | `EHA/protocol_comparison.csv` |
-| Tables S4-1, S4-2 | `slope_products_v2.py` | `slope_products/slope_distribution_by_state.csv`, `slope_distribution_by_category.csv` |
-| Table S4-3 | `la_decrease_context.py` | `sensitivity/trend_pixels_landcover_by_state.csv` |
-| Table S4-4 | `la_conversion_crosstab.py` | `sensitivity/la_conversion_crosstab.csv` |
-| Table S5-1 | `projection_v2.py` | `projection/facilities_newly_exposed_2044.csv` |
-| Tables S6-1, S6-2 | `trend_sensitivity_v2.py` | `sensitivity/trend_window_sensitivity_pixels.csv`, `eha_window_sensitivity.csv` |
-| Tables S7-1, S7-2 | `jrc_monthly_frequency.py` | `sensitivity/jrc_monthly/jrc_monthly_vs_gwp_by_state.csv`, `jrc_monthly_net_balance_by_state.csv` |
-| Table S7-3 | `glad_comparison.py` | `sensitivity/glad/glad_vs_trends_by_state.csv` |
-| Table S8-1 (Sentinel-2 paired test) | inputs from `sentinel2_paired_summary.py`, the table file itself is not produced by these scripts (the one-sided Wilcoxon test per stratum is also computed in `final_figures.py`, Figure 16b) | `supplement/S8_s2_paired_test_by_stratum.csv` |
-| Table S8-2 (NAIP) | inputs from `imagery_validation.py naip`, the summary file itself is not produced by these scripts | `validation_imagery/naip_summary_by_stratum.csv` |
-| Tables S8-3, S8-4 | `sentinel1_summary.py` | `validation_imagery/s1_summary_by_observed.csv`, `s1_paired_db_by_stratum.csv` |
-| Tables S9-1, S9-2 | `svi_temporal_v2.py` | `svi_temporal/svi_change_by_category.csv`, `svi_first_last_by_category.csv` |
-| Table S9-3 | `both_worsened_tracts.py` | `svi_temporal/both_worsened_summary_detail.csv` |
-| Table S9-4 | `svi_temporal_v2.py` | `supplement/S9_spearman_populations.csv` |
+| Supplementary Figures 1 and 2 | `final_supp_figures.py s1` (outputs of `reliability_analysis.py`) | `final/supplement/FigS1-1.png`, `FigS1-2.png` |
+| Supplementary Figures 3 and 4 | `final_supp_figures.py s2` (annual frequency maps, output of `check_2023.py`) | `final/supplement/FigS2-1.png`, `FigS2-2.png` |
+| Supplementary Figures 5 and 6 | `final_supp_figures.py s4` (pixel trends, outputs of `slope_products_v2.py`) | `final/supplement/FigS4-1.png`, `FigS4-2.png` |
+| Supplementary Figure 7 | `final_supp_figures.py s7` (outputs of `jrc_monthly_frequency.py`) | `final/supplement/FigS7-1.png` |
+| Supplementary Figures 8 and 9 | `final_supp_figures.py s8` (outputs of `imagery_validation.py` and `sentinel2_paired_summary.py`) | `final/supplement/FigS8-1.png`, `FigS8-2.png` |
+| Supplementary Figure 10 | `final_supp_figures.py s1s` (outputs of `sentinel1_summary.py`) | `final/supplement/FigS8-3.png` |
+| Supplementary Figure 11 | `final_supp_figures.py s9` (output of `both_worsened_tracts.py`) | `final/supplement/FigS9-1.png` |
+| Supplementary Table 1 | `reliability_analysis.py` | `reliability/reliability_trend_by_state.csv` |
+| Supplementary Table 2 | observed-only and gap-filled runs, `obsonly_compare.py` | `sensitivity/obsonly_vs_filled_summary.csv` |
+| Supplementary Table 3 | `low_obs_year_sensitivity.py` | `sensitivity/low_obs_year_sensitivity.csv` |
+| Supplementary Table 4 | season runs, `season_sensitivity_summary.py` | `sensitivity/season_sensitivity_summary.csv` |
+| Supplementary Table 5 (interpolated days after landfalls) | not produced by these scripts | `supplement/S1_landfall_interpolated_share.csv` |
+| Supplementary Table 6 | `check_2023.py` | `sensitivity/monthly_anomaly_2021_2024.csv` |
+| Supplementary Table 7 | `eha_v2.py`, `summarize_eha.py` | `EHA/protocol_comparison.csv` |
+| Supplementary Tables 8 and 9 | `slope_products_v2.py` | `slope_products/slope_distribution_by_state.csv`, `slope_distribution_by_category.csv` |
+| Supplementary Table 10 | `la_decrease_context.py` | `sensitivity/trend_pixels_landcover_by_state.csv` |
+| Supplementary Table 11 | `la_conversion_crosstab.py` | `sensitivity/la_conversion_crosstab.csv` |
+| Supplementary Table 12 | `projection_v2.py` | `projection/facilities_newly_exposed_2044.csv` |
+| Supplementary Tables 13 and 14 | `trend_sensitivity_v2.py` | `sensitivity/trend_window_sensitivity_pixels.csv`, `eha_window_sensitivity.csv` |
+| Supplementary Tables 15 and 16 | `jrc_monthly_frequency.py` | `sensitivity/jrc_monthly/jrc_monthly_vs_gwp_by_state.csv`, `jrc_monthly_net_balance_by_state.csv` |
+| Supplementary Table 17 | `glad_comparison.py` | `sensitivity/glad/glad_vs_trends_by_state.csv` |
+| Supplementary Table 18 (Sentinel-2 paired test) | inputs from `sentinel2_paired_summary.py`, the table file itself is not produced by these scripts (the one-sided Wilcoxon test per stratum is also computed in `final_figures.py`, Figure 16b) | `supplement/S8_s2_paired_test_by_stratum.csv` |
+| Supplementary Table 19 (NAIP) | inputs from `imagery_validation.py naip`, the summary file itself is not produced by these scripts | `validation_imagery/naip_summary_by_stratum.csv` |
+| Supplementary Tables 20 and 21 | `sentinel1_summary.py` | `validation_imagery/s1_summary_by_observed.csv`, `s1_paired_db_by_stratum.csv` |
+| Supplementary Tables 22 and 23 | `svi_temporal_v2.py` | `svi_temporal/svi_change_by_category.csv`, `svi_first_last_by_category.csv` |
+| Supplementary Table 24 | `both_worsened_tracts.py` | `svi_temporal/both_worsened_summary_detail.csv` |
+| Supplementary Table 25 | `svi_temporal_v2.py` | `supplement/S9_spearman_populations.csv` |
 | Supplementary Data 1 (energy facilities) | `energy_v2.py` | `energy/facility_exposure_all.csv` |
 | Supplementary Data 2, D2-1 | `reliability_analysis.py` | `reliability/reliability_by_state_year.csv` |
 | Supplementary Data 2, D2-2, D2-3 (2023 county anomaly, permanent-water test) | not produced by these scripts | `sensitivity/county_anomaly_2023.csv`, `sensitivity/evidence_2023/permanent_water_by_tile_year.csv` |

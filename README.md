@@ -1,7 +1,6 @@
-# gulf-coast-inundation-hotspots
 # Code for "Where Coastal Inundation Is Changing and Who It Threatens Along the U.S. Gulf Coast"
 
-A. Rostami, H. Lee, T. L. T. Du, A. L. Beck (University of Houston). npj Natural Hazards.
+A. Rostami, H. Lee, T. L. T. Du, A. L. Beck (University of Houston). Manuscript submitted to npj Natural Hazards.
 
 ## What the code does
 
@@ -82,10 +81,10 @@ The stage-by-stage inputs and outputs are listed in `RUN_ORDER.md`.
 | Parameter | Value |
 |---|---|
 | Annual maps | 21 annual inundation-frequency maps, 2003-2022 and 2024 (2023 excluded, `EXCLUDE_YEARS=2023`). Frequency = % of days in the year classified as water |
-| Grid and areas | native GWP grid of 1/480 degree. Every area is the sum of the true (geodesic) area of each pixel, 0.046-0.048 km2 (`analysis/pixel_area.py`) |
+| Grid and areas | native GWP grid of 1/480 degree. Every area is the sum of the true (geodesic) area of each pixel, 0.046-0.049 km2 (`analysis/pixel_area.py`) |
 | Gi* | 7 x 7 pixel window, county-wide mean and standard deviation, hotspot z >= 1.96, cold spot z <= -1.96 |
 | Trend test | Mann-Kendall with tie correction and the Yue and Wang (2004) effective-sample-size correction for lag-1 autocorrelation, p < 0.05, Sen's slope, no magnitude threshold |
-| Hotspot categories | ESRI emerging-hotspot categories (90% of years = 19 of 21 maps), Persistent Hot Spot override for permanent water (mean frequency >= 90%) |
+| Hotspot categories | ESRI emerging-hotspot categories (90% of years = 19 of 21 maps), Persistent Hot Spot override for permanent water (mean frequency >= 90% and hotspot in >= 90% of years) |
 | Population exposure | WorldPop 2024 residents within 1 km of a changing hotspot pixel |
 | Facility exposure | facility within 1.5 km of a changing hotspot pixel |
 | Projection | significant pixel trends extended linearly from the 2003-2024 baseline to 2044 |
@@ -130,7 +129,7 @@ Set the data root and run the stages in the order given in `RUN_ORDER.md`:
 export GULF_HOTSPOT_ROOT=/path/to/data_root
 export EXCLUDE_YEARS=2023
 python analysis/rebuild_county_cubes.py --workers 12
-...
+# continue with the stages listed in RUN_ORDER.md
 ```
 
 ## Notes
@@ -141,5 +140,8 @@ python analysis/rebuild_county_cubes.py --workers 12
   masks from these cubes and rebuilds the daily water arrays from the daily GeoTIFFs.
 - Output folder and script names (for example `outputs_v2`, `by_county_v2`, `validation_imagery`, the `_v2` suffix of
   several scripts) are internal names kept so that the scripts and their outputs stay consistent.
+- Some output file names keep internal codes such as `S1_` or `FigS8-1`; the corresponding items of the paper are listed in `RUN_ORDER.md`.
 
- 
+## License
+
+MIT License, see `LICENSE`.
