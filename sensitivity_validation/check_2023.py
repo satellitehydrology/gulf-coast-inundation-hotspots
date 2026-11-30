@@ -1,6 +1,6 @@
 """Is 2023 a real drought year or a product anomaly? Daily and monthly water-pixel counts over land by state,
 2003-2024, from the rebuilt cubes; monthly anomalies of 2023 and 2024 relative to the 2003-2022 monthly climatology.
-Outputs: <root>/outputs_v2/sensitivity/daily_water_fraction_by_state.csv, monthly_anomaly_2021_2024.csv (Table S2-1),
+Outputs: <root>/outputs_v2/sensitivity/daily_water_fraction_by_state.csv, monthly_anomaly_2021_2024.csv (Supplementary Table 6),
          fig_daily_water_fraction_2021_2024.png
 """
 import glob, os, numpy as np, pandas as pd, zarr

@@ -1,4 +1,4 @@
-"""Annual inundation frequency from actually OBSERVED days only (Table S1-2).
+"""Annual inundation frequency from actually OBSERVED days only (Supplementary Table 2).
 
 f_obs(pixel, year) = 100 * N(water and obs == 1) / N(obs == 1), using DLR's daily observation layer
 (<root>/obs_layers/daily_obs.zarr: 0 no clear observation, 1 observation, 101 land never water, 102 ocean).

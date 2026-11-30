@@ -1,4 +1,4 @@
-"""Copy the supplementary tables (S1 to S9) from their source outputs into <root>/outputs_v2/supplement/ under the names
+"""Copy the supplementary tables (files S1_* to S9_*) from their source outputs into <root>/outputs_v2/supplement/ under the names
 used by the figure scripts and the Supplementary Information (see RUN_ORDER.md for the mapping to table numbers).
 A copy is replaced only when its content differs from the source; missing sources are listed and skipped."""
 import os, shutil, hashlib

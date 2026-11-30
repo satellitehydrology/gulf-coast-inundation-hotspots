@@ -1,4 +1,4 @@
-"""Developed-cover sensitivity (paper Section 5.2): residents within 1 km and energy facilities within 1.5 km of a
+"""Developed-cover sensitivity (paper Discussion): residents within 1 km and energy facilities within 1.5 km of a
 changing hotspot when the hotspot pixels with at least 50% developed cover are removed.
 
 Rule tested: a changing-hotspot pixel (all hot categories except Persistent, main classification, 2023 excluded) is

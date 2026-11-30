@@ -1,4 +1,4 @@
-"""Summary tables of the EHA outputs: protocol comparison (source of Table S3-1) and the main-protocol category areas
+"""Summary tables of the EHA outputs: protocol comparison (source of Supplementary Table 7) and the main-protocol category areas
 by state and by county.
 Writes to <root>/outputs_v2/EHA/: protocol_comparison.csv, main_areas_by_state.csv, main_areas_by_county.csv
 """

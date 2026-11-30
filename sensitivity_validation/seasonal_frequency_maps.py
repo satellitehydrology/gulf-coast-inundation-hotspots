@@ -1,4 +1,4 @@
-"""Seasonal annual inundation-frequency maps (sensitivity to seasons, Table S1-4).
+"""Seasonal annual inundation-frequency maps (sensitivity to seasons, Supplementary Table 4).
 
 For each county and calendar year, frequency computed from two seasons only:
   hurricane     = June to November  (storm and cloud season)

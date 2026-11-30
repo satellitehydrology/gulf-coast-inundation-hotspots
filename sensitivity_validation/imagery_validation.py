@@ -1,4 +1,4 @@
-"""Validation of hotspot pixels against independent imagery (Sentinel-2, NAIP and Sentinel-1), Supplementary S8.
+"""Validation of hotspot pixels against independent imagery (Sentinel-2, NAIP and Sentinel-1), Supplementary Section 8.
 The summaries used in the paper are made by sentinel2_paired_summary.py (Sentinel-2, NAIP) and sentinel1_summary.py (Sentinel-1).
 
 Subcommands

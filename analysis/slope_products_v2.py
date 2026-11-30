@@ -1,4 +1,4 @@
-"""Sen's slopes of annual inundation frequency for ALL ever-inundated pixels (not only significant ones), Supplementary S4.
+"""Sen's slopes of annual inundation frequency for ALL ever-inundated pixels (not only significant ones), Supplementary Section 4.
 
 Products (<root>/outputs_v2/slope_products/):
   fig_slope_map.png              Gulf-wide map of Sen's slope (pp per year) for every pixel inundated in at least one year

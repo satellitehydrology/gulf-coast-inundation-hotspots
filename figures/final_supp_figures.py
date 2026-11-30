@@ -1,4 +1,5 @@
-"""Supplementary figures with section-based numbering (<root>/final/supplement/FigSn-k.png, e.g. FigS1-1.png).
+"""Supplementary Figures 1 to 11, written as <root>/final/supplement/FigSn-k.png (internal file names, e.g. FigS1-1.png =
+Supplementary Figure 1; the mapping is in supp_figure_files.py and RUN_ORDER.md).
 Same style as the main figures: printed width 6.5 in, 9 pt text, panel letters, no titles.
 Usage: python final_supp_figures.py [s1 s1s s2 s4 s7 s8 s9]   (default: all)"""
 import glob, os, json
@@ -21,7 +22,7 @@ def study_mask():
     return assemble(lambda cid: (lambda g: (g["mask"][:].astype(np.float32), g["lat"][:], g["lon"][:], g["mask"][:].astype(bool)))(zarr.open(f"{EHA}/{cid}_eha.zarr", "r")), fill=0) > 0
 
 
-# ------------------------------------------------------------------ S1-1 reliability map, S1-2 by state and year
+# ------------------------------------------------------------------ Supplementary Figure 1 reliability map, Supplementary Figure 2 by state and year
 def s1_reliability():
     g = zarr.open(f"{O}/reliability/reliability_pixel_trend.zarr", "r"); mean = g["mean"][:]; lat, lon = g["lat"][:], g["lon"][:]
     assert mean.shape == (NY, NX), (mean.shape, NY, NX)
@@ -41,7 +42,7 @@ def s1_reliability():
     legend_below(ax, [Line2D([0], [0], color=STATE_COLORS[s], marker="o", ms=4, lw=1.2, label=STATE_NAMES[s]) for s in STATES], ncol=5, y=-0.20); save(fig, out(2))
 
 
-# ------------------------------------------------------------------ S1-3 Sentinel-1
+# ------------------------------------------------------------------ Supplementary Figure 10 Sentinel-1
 def s1_sentinel1():
     chk = pd.read_csv(f"{VAL}/s1_checks.csv"); pair = pd.read_csv(f"{VAL}/s1_paired_by_pixel.csv"); pdb = pd.read_csv(f"{VAL}/s1_paired_db_by_pixel.csv")
     fig = plt.figure(figsize=(W, 6.6)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1], hspace=0.45, wspace=0.35)
@@ -64,7 +65,7 @@ def s1_sentinel1():
     save(fig, out(12))
 
 
-# ------------------------------------------------------------------ S2-1 anomaly map, S2-2 daily series
+# ------------------------------------------------------------------ Supplementary Figure 3 anomaly map, Supplementary Figure 4 daily series
 def s2_defect():
     grid = np.full((NY, NX), np.nan, np.float32)
     for s in sorted(glob.glob(f"{AF}/*_annual_freq.zarr")):
@@ -90,7 +91,7 @@ def s2_defect():
     save(fig, out(4))
 
 
-# ------------------------------------------------------------------ S4-1 state series, S4-2 slope map, S4-3 slope distributions
+# ------------------------------------------------------------------ state series (not in the paper), Supplementary Figure 5 slope map, Supplementary Figure 6 slope signs
 def s4_slopes():
     sm = pd.read_csv(f"{SUP}/S4_state_mean_frequency_timeseries.csv"); fig, ax = plt.subplots(figsize=(W, 3.0))
     for st in STATES:
@@ -118,7 +119,7 @@ def s4_slopes():
     legend_below(axes[1], [Patch(facecolor="#b2182b", label="Sen's slope positive"), Patch(facecolor="#d9d9d9", label="zero"), Patch(facecolor="#2166ac", label="negative")], ncol=3, y=-0.25); save(fig, out(7))
 
 
-# ------------------------------------------------------------------ S7-1, S7-2 JRC agreement
+# ------------------------------------------------------------------ Supplementary Figure 7 JRC agreement
 def s7_jrc(variant, old):
     J = f"{O}/sensitivity/jrc{variant}"; a = pd.read_csv(f"{J}/jrc{variant}_vs_gwp_by_state.csv"); b = pd.read_csv(f"{J}/gwp_vs_jrc{variant}_by_state.csv"); c = pd.read_csv(f"{J}/jrc{variant}_vs_categories_by_state.csv")
     states = ["TX", "LA", "MS", "AL", "FL", "Gulf"]; names = dict(STATE_NAMES, Gulf="All")
@@ -137,7 +138,7 @@ def s7_jrc(variant, old):
     legend_below(ax, None if False else [Patch(facecolor="#b2182b", label="JRC slope positive"), Patch(facecolor="#d9d9d9", label="JRC slope zero"), Patch(facecolor="#2166ac", label="JRC slope negative")], ncol=3, y=-0.22); save(fig, out(old))
 
 
-# ------------------------------------------------------------------ S8-1 Sentinel-2, S8-2 NAIP
+# ------------------------------------------------------------------ Supplementary Figure 8 Sentinel-2, Supplementary Figure 9 NAIP
 def s8_validation():
     per = pd.read_csv(f"{VAL}/paired_verdicts_by_pixel.csv"); s2 = pd.read_csv(f"{VAL}/s2_checks.csv"); clear = s2[(s2.kind == "water") & s2.mndwi_water_frac.notna()]
     pr = per.dropna(subset=["water_mean", "dry_mean"]).copy(); pr["ddiff"] = 100 * (pr.water_mean - pr.dry_mean)
@@ -172,7 +173,7 @@ def s8_validation():
             a.set_title(f"{head}{abs(rr.lat):.3f}°N, {abs(rr.lon):.3f}°W\n{rr['ddiff']:+.0f} pp", fontsize=BASE - 3.5, pad=2)
     fig.canvas.draw(); bb = top_ax.get_position(); fig.text(0.02, bb.y1 + 0.045, "(c)", fontsize=BASE + 2, fontweight="bold", ha="left", va="bottom")
     save(fig, out(11)); numbers["S8-1_examples"] = rows * cols
-    # ---- S8-2 NAIP
+    # ---- Supplementary Figure 9 NAIP
     naip = pd.read_csv(f"{VAL}/naip_checks.csv").merge(per[["county", "i", "j", "lon", "lat"]], on=["county", "i", "j"], how="left"); ns = pd.read_csv(f"{VAL}/naip_summary_by_stratum.csv", index_col=0)
     fig = plt.figure(figsize=(W, 10.4)); gs = fig.add_gridspec(2, 1, height_ratios=[1, 3.5], hspace=0.30)
     ax = fig.add_subplot(gs[0]); d = ns.reindex(STRATA); x = np.arange(len(STRATA)); w_ = 0.26
@@ -191,7 +192,7 @@ def s8_validation():
     fig.canvas.draw(); bb = top_ax.get_position(); fig.text(0.02, bb.y1 + 0.015, "(b)", fontsize=BASE + 2, fontweight="bold", ha="left", va="bottom"); save(fig, out(13))
 
 
-# ------------------------------------------------------------------ S9-1 both-worsened tracts
+# ------------------------------------------------------------------ Supplementary Figure 11 both-worsened tracts
 def s9_both():
     tr = gpd.read_file(f"{EX}/svi_temporal/both_worsened_tracts_v2.gpkg"); tr["share_pct"] = tr.share_both.fillna(0) * 100
     fig = plt.figure(figsize=(W, GULF_H + 0.2)); ax = fig.add_axes([0.07, 0.12, 0.86, 0.86]); basemap(ax)

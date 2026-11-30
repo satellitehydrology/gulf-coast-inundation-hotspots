@@ -1,4 +1,4 @@
-"""Observation availability from DLR's annual reliability layers (Supplementary S1, Table S1-1, Figures S1-1 and S1-2).
+"""Observation availability from DLR's annual reliability layers (Supplementary Section 1, Supplementary Table 1, Supplementary Figures 1 and 2).
 
 Inputs : <root>/obs_layers/annual_reliability.zarr (reliability[year, y, x]; 0..100 = % of days with an actual
          observation within a 30-day window, averaged over the year; 101 = land never water; 102 = ocean; 255 = missing year)

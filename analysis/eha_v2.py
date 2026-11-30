@@ -14,7 +14,7 @@ ESRI-style emerging hotspot categories; permanent-water override (Persistent Hot
   4. Consecutive Hot/Cold Spot: final run of >= 2 significant years with no significant year before that run.
 
 Classifications written per county so tables can be produced for each:
-  classification              MAIN: Yue-Wang corrected p < 0.05, no magnitude threshold
+  classification              main analysis: Yue-Wang corrected p < 0.05, no magnitude threshold
   classification_raw          uncorrected Mann-Kendall p < 0.05, no magnitude threshold (same rules otherwise)
   classification_fdr_gulf     sensitivity: main + BH-FDR over all tested pixels Gulf-wide
   classification_fdr_decision sensitivity: main + BH-FDR over decision-relevant pixels
@@ -252,7 +252,7 @@ def pass2(cid, p_star, p_star_dec):
         sig_raw = np.isfinite(p_raw) & (p_raw < ALPHA)                  # uncorrected Mann-Kendall
         sig_dec = np.isfinite(p_corr) & (p_corr <= p_star_dec)          # Yue-Wang + BH-FDR, family = decision-relevant pixels Gulf-wide
     sl = np.nan_to_num(slope)
-    cls = {"main": classify(hs, cs, mask, nodata, mean_freq, sl, sig_yw, n, 0.0, True),          # MAIN: Yue-Wang corrected p < 0.05
+    cls = {"main": classify(hs, cs, mask, nodata, mean_freq, sl, sig_yw, n, 0.0, True),          # main analysis: Yue-Wang corrected p < 0.05
            "raw": classify(hs, cs, mask, nodata, mean_freq, sl, sig_raw, n, 0.0, True),   # differs from main only in the significance flag
            "fdr_gulf": classify(hs, cs, mask, nodata, mean_freq, sl, sig_main, n, 0.0, True),
            "fdr_decision": classify(hs, cs, mask, nodata, mean_freq, sl, sig_dec, n, 0.0, True),

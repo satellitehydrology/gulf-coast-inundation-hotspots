@@ -1,4 +1,4 @@
-"""'Both worsened' statistic (paper Section 4.3, Figure 8a, Table S9-3, Figure S9-1):
+"""'Both worsened' statistic (paper Results, Community exposure and social vulnerability; Figure 8a, Supplementary Table 24, Supplementary Figure 11):
 hot-spot area located in census tracts where the Gi* trend was significantly positive (main protocol) and the
 SVI percentile rose between 2000 and 2022, i.e. tracts containing at least one hot-spot pixel with both conditions.
 Also the stricter pixel-level version. Input: svi_temporal/pixels_svi_timeseries.csv (hot-spot pixels only are used).

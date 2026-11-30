@@ -1,4 +1,4 @@
-"""Independent Landsat check of the trend directions (Table S7-3): GLAD global surface water dynamics
+"""Independent Landsat check of the trend directions (Supplementary Table 17): GLAD global surface water dynamics
 1999-2021 (Pickens et al., 2020, RSE 243:111792; class99_21.tif, 30 m, public GCS bucket earthenginepartners-hansen/water).
 Classes: 1 land, 2 permanent water, 3 water gain, 4 water loss, 5 dry period, 6 wet period, 7 stable seasonal,
 8 high-frequency change, 10 probable permanent land, 11 probable permanent water, 12 sparse data, 255 no data.

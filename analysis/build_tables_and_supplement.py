@@ -1,4 +1,4 @@
-"""Tables of the paper (markdown + CSV) and copies of the supplementary tables of sections S1 to S6 from the outputs.
+"""Tables of the paper (markdown + CSV) and copies of the supplementary tables of Supplementary Sections 1 to 6 from the outputs.
 Writes <root>/outputs_v2/tables/ (table2_categories = Table 2, table3_pixel_trends = Table 3, table4_energy = first columns of
 Table 5, table5_exposure_by_category = input of Table 4, see manuscript_tables_derived.py) and <root>/outputs_v2/supplement/.
 Table numbers in the file names are internal; the mapping to the paper is given in RUN_ORDER.md.
@@ -44,14 +44,14 @@ t3 = pd.DataFrame({"State": [NAMES[s] for s in pt.index], "Ever-inundated area (
 t3.to_csv(f"{T}/table3_pixel_trends.csv", index=False)
 open(f"{T}/table3_pixel_trends.md", "w").write("Table 3. Pixel-level trends in annual inundation frequency, 2003 to 2024 (2023 excluded). Sen's slope and the serial-correlation-corrected Mann-Kendall test were applied to every pixel inundated in at least one year; the sign columns count all such pixels regardless of significance (pixels with a slope of exactly zero are omitted), and the area columns count pixels significant at p < 0.05. Rates are the median Sen's slope among significant pixels converted at 1 percentage point per year = 3.65 days per year.\n\n" + md(t3))
 
-# ---------------- Table 4: energy
+# ---------------- energy table (table4_energy, first columns of Table 5 of the paper)
 t4 = pd.read_csv(f"{E}/energy/table4_summary.csv")
 t4o = pd.DataFrame({"Facility type": t4.label, "Capacity unit": t4.unit, "Total facilities": t4.n_fac.astype(int), "Exposed (any changing hotspot)": t4.n_exposed.astype(int), "Exposed (New + Intensifying)": t4.n_exposed_ni.astype(int),
                     "Total capacity": t4.cap_total, "% capacity exposed (any)": t4.pct_cap_exposed, "% capacity exposed (New + Intensifying)": t4.pct_cap_ni.fillna(0)})
 t4o.to_csv(f"{T}/table4_energy.csv", index=False)
 open(f"{T}/table4_energy.md", "w").write("Table 4. Exposure of Gulf Coast energy infrastructure to changing inundation hotspots. A facility is exposed when at least one hotspot pixel of the stated categories lies within 1.5 km of its reported location. Denominators are the operating facilities located in the 54 study counties in the HIFLD and EIA databases. Capacity units: Mbpd, thousand barrels per day; barrels of storage; MMcf/d, million cubic feet per day; Bcf, billion cubic feet; million barrels; MW, megawatts.\n\n" + md(t4o))
 
-# ---------------- Table 5: by category with denominators
+# ---------------- exposure by category with denominators (table5_exposure_by_category, input of Table 4 of the paper)
 g = pd.read_csv(f"{E}/summary/exposure_by_category_gulf.csv")
 t5 = pd.DataFrame({"Category": g.category.str.replace(" Hot Spot", " Hotspot"), "Area (km2)": g.area_km2, "Share of changing area (%)": g.pct_of_changing_area,
                    "Residents within 1 km": g.residents_within_1km.round(0), "Area in medium-high or high SVI tracts (km2)": g.area_medhigh_high_svi_km2,

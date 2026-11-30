@@ -1,10 +1,10 @@
-"""Pixel-level trends in annual inundation frequency (paper Section 3.3 and Table 3).
+"""Pixel-level trends in annual inundation frequency (paper Methods, Quantifying the rate of change, and Table 3).
 
 Sen's slope and the Mann-Kendall test (tie-corrected variance) on each pixel's annual frequency series (units: percentage
 points per year; years in EXCLUDE_YEARS dropped; baseline = mean 2015-2024), with the Yue & Wang (2004) AR(1)
 effective-sample-size variance correction. Benjamini-Hochberg FDR (q = 0.05) flags are computed over the Gulf-wide
 family of pixels with a non-degenerate test (inundated in at least one year; never-inundated pixels have S = 0 and
-p = 1 by construction and are excluded from the family). MAIN significance = Yue-Wang corrected p < 0.05 (`sig_yw`);
+p = 1 by construction and are excluded from the family). Significance in the main analysis = Yue-Wang corrected p < 0.05 (`sig_yw`);
 uncorrected and FDR flags are kept for sensitivity.
 
 Outputs: <root>/outputs_v2/pixel_trends/<County>_<ST>_trend.zarr

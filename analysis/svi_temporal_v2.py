@@ -1,4 +1,4 @@
-"""Social vulnerability over time around the hotspots (paper Section 4.3, Figure 8, Supplementary S9).
+"""Social vulnerability over time around the hotspots (paper Results, Community exposure and social vulnerability; Figure 8, Supplementary Section 9).
 
 Each pixel of the main EHA classification takes the overall SVI percentile (RPL_THEMES) of the census tract containing its
 centre in each of the seven CDC/ATSDR SVI editions (2000, 2010, 2014, 2016, 2018, 2020, 2022), using the tract boundaries of
@@ -454,7 +454,7 @@ def main():
           f"(p={corr['spearman_p']:.3g}), n={corr['n']:,}")
 
     # Spearman of the Gi* trend slope against the SVI percentile change for two pixel populations (all pixels with a
-    # trend value, and hotspot pixels with SVI data), written next to each other; supplement file S9_spearman_populations.csv (Table S9-4)
+    # trend value, and hotspot pixels with SVI data), written next to each other; supplement file S9_spearman_populations.csv (Supplementary Table 25)
     VAR = "Gi* trend slope vs SVI percentile change 2000-2022"
     allp = PIX.dropna(subset=["trend_slope", "dsvi"]); hotp = allp[allp["classification"].astype(str).str.endswith("Hot Spot")]
     sp_rows = [dict(population="all pixels with a trend value and SVI data", n=int(len(allp)), rho=float(spearmanr(allp["trend_slope"], allp["dsvi"])[0]), variable=VAR),
@@ -462,7 +462,7 @@ def main():
     spdf = pd.DataFrame(sp_rows); spdf.to_csv(TSVI_OUTPUT_PATH / "spearman_populations.csv", index=False)
     SUPP = Path(f"{GULF_ROOT}/outputs_v2/supplement"); spdf.to_csv(SUPP / "S9_spearman_populations.csv", index=False)
     print("[T9] Spearman by population:"); print(spdf.to_string(index=False))
-    # mean SVI in the first and last edition by category (source of Table S9-2)
+    # mean SVI in the first and last edition by category (source of Supplementary Table 23)
     d = PIX[PIX["mask"] == True]; fl = []
     for name, sel in [("New Hot Spot", d.classification == "New Hot Spot"), ("Intensifying Hot Spot", d.classification == "Intensifying Hot Spot"),
                       ("New+Intensifying", d.classification.isin(["New Hot Spot", "Intensifying Hot Spot"])), ("Persistent Hot Spot", d.classification == "Persistent Hot Spot"),

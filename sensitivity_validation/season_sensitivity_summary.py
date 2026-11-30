@@ -1,5 +1,5 @@
-"""Season test summary (source of Table S1-4): hotspot and New + Intensifying areas of the classifications built from the
-June-November ('hurricane') and December-May ('nonhurricane') frequency maps against the annual MAIN classification, by state.
+"""Season test summary (source of Supplementary Table 4): hotspot and New + Intensifying areas of the classifications built from the
+June-November ('hurricane') and December-May ('nonhurricane') frequency maps against the annual classification of the main analysis, by state.
 Areas are sums of per-pixel geodesic areas.
 Inputs : outputs_v2/EHA/<county>_eha.zarr (main, 2023 excluded), outputs_v2/sensitivity/season_<season>/EHA/<county>_eha.zarr
          (eha_v2.py with EHA_AF=annual_frequency_season/<season>, EXCLUDE_YEARS=2023)

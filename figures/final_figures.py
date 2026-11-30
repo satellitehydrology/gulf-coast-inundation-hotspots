@@ -248,8 +248,9 @@ def fig13_14_15():
 
 
 def fig16():
-    """Figure 16 (Section 4.6): (a) significantly rising and falling area by state, GWP against the JRC Landsat monthly history on the same
-    pixels and years; (b) Sentinel-2 verdicts by stratum with the 95 % Wilson interval of the no-water share."""
+    """Figure 16 (paper Results, Sensitivity analysis and validation): (a) significantly rising and falling area by state, GWP against the
+    JRC Landsat monthly history on the same pixels and years; (b) mean Sentinel-2 water fraction on GWP water and non-water dates by
+    stratum, with the one-sided Wilcoxon p-value."""
     nb = pd.read_csv(f"{O}/supplement/S7_jrc_monthly_net_balance_by_state.csv"); summ = pd.read_csv(f"{O}/supplement/S8_s2_paired_summary_by_stratum.csv")
     STRATA = ["NI_DEV", "NI_NAT", "DIM_DEV", "DIM_NAT", "OTH_DEV", "OTH_NAT"]; SROW = {"NI_DEV": "N+I developed", "NI_NAT": "N+I natural", "DIM_DEV": "Dim. developed", "DIM_NAT": "Dim. natural", "OTH_DEV": "Other developed", "OTH_NAT": "Other natural"}
     fig = plt.figure(figsize=(W, 3.7)); gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1], wspace=0.36)

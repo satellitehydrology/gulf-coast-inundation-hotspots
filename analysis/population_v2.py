@@ -1,4 +1,4 @@
-"""Population exposure (paper Sections 3.5 and 4.3, Figure 6).
+"""Population exposure (paper Methods, Exposure analysis, and Results, Community exposure and social vulnerability; Figure 6).
 
 WorldPop 2024 constrained (100 m) residents within a buffer (1 km primary;
 250, 500, 2000 m sensitivity) of hotspot pixels of the changing categories (all hot categories except Persistent),

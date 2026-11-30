@@ -1,4 +1,4 @@
-"""Context of the decreasing trends (Table S4-3): (a) land cover and baseline frequency of pixels with significant decreasing / increasing
+"""Context of the decreasing trends (Supplementary Table 10): (a) land cover and baseline frequency of pixels with significant decreasing / increasing
 frequency trends (main protocol), by state; (b) state-mean annual inundation frequency time series 2003-2024
 (land-pixel weighted) to show the 2023 drought year.
 Outputs: <root>/outputs_v2/sensitivity/trend_pixels_landcover_by_state.csv, state_mean_frequency_timeseries.csv,

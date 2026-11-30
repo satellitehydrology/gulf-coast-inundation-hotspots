@@ -1,4 +1,4 @@
-"""Sensitivity of pixel trends to the least-observed years (Table S1-3).
+"""Sensitivity of pixel trends to the least-observed years (Supplementary Table 3).
 
 Window 2003-2022 (DLR observation layers exist for these years only). For every pixel inundated in at least one year,
 the three years with the fewest observed days are dropped and the Yue-Wang-corrected Mann-Kendall test and Sen's slope

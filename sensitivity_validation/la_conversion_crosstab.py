@@ -1,4 +1,4 @@
-"""Louisiana conversion check (Table S4-4): do pixels that turned into open water during the record end up
+"""Louisiana conversion check (Supplementary Table 11): do pixels that turned into open water during the record end up
 Persistent Hot Spot? Cross-tabulation of the mean annual inundation frequency in 2003-2007 against 2020-2024 (2023 excluded, i.e.
 2020, 2021, 2022, 2024), bins < 50%, 50-90%, >= 90%, with pixel counts and km2, for (a) Louisiana pixels classified Persistent Hot
 Spot in the main run and (b) all Louisiana ever-inundated pixels.

@@ -1,7 +1,7 @@
-"""Linear projection to 2034 and 2044 (paper Sections 3.4 and 4.5, Figures 13 to 15).
+"""Linear projection to 2034 and 2044 (paper Methods, Projection to 2044, and Results, Projected change by 2044; Figures 13 to 15).
 
 f_2044 = baseline + slope * dt for pixels with a significant frequency trend
-(MAIN protocol: Yue-Wang corrected p < 0.05), others held at baseline; baseline = mean 2015-2024 (midpoint 2019.5,
+(main analysis: Yue-Wang corrected p < 0.05), others held at baseline; baseline = mean 2015-2024 (midpoint 2019.5,
 dt = 24.5 yr to 2044, 14.5 yr to 2034); snapshot Gi* (7x7, |z| >= 1.96) on baseline and projected maps; change
 classes; STRICT newly hot = Newly Hot in 2044 and never in any hot category in the observed classification;
 dynamic expected daily inundated area (pixels with baseline <= 80 %); facilities newly exposed (not exposed today,

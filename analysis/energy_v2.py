@@ -1,4 +1,4 @@
-"""Energy-infrastructure exposure (paper Sections 3.5 and 4.4, Table 5, Figures 10 to 12).
+"""Energy-infrastructure exposure (paper Methods, Exposure analysis, and Results, Energy infrastructure exposure; Table 5, Figures 10 to 12).
 
 Oil and gas layers and power plants (HIFLD): a facility is exposed when at least one
 changing-hotspot pixel (all hot categories except Persistent) lies within 1.5 km of its point; headline category by

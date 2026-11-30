@@ -1,5 +1,5 @@
-"""Start-year and end-year sensitivity (Tables S6-1 and S6-2) of (a) the pixel-level frequency trends and
-(b) the emerging-hotspot classification, under the MAIN protocol (Yue-Wang corrected Mann-Kendall, p < 0.05).
+"""Start-year and end-year sensitivity (Supplementary Tables 13 and 14) of (a) the pixel-level frequency trends and
+(b) the emerging-hotspot classification, under the main analysis (Yue-Wang corrected Mann-Kendall, p < 0.05).
 
 Windows: 2003-2024 (full), 2005-2024, 2008-2024, 2010-2024, 2003-2022.
 (a) per state: significantly increasing / decreasing area, share of ever-inundated pixels with positive slope,
