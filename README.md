@@ -8,7 +8,7 @@ A. Rostami, H. Lee, T. L. T. Du, A. L. Beck (University of Houston). npj Natural
 The scripts compute annual inundation frequency from the daily DLR Global WaterPack (GWP) water maps for 54 coastal
 counties and parishes of the U.S. Gulf Coast (2003-2024, with 2023 excluded because the GWP product is defective in that
 year), identify emerging inundation hotspots with the Getis-Ord Gi* statistic and the Mann-Kendall trend test of the
-annual Gi* z-scores, estimate pixel-level trends in inundation frequency and project them to 2034 and 2044, and overlay
+annual Gi* z-scores, estimate pixel-level trends in inundation frequency and project them to 2044, and overlay
 the hotspots with land cover (NOAA C-CAP), population (WorldPop), social vulnerability (CDC/ATSDR SVI) and energy
 infrastructure (HIFLD). Further scripts test the results for sensitivity to the time window, the season, gap filling,
 low-observation years and developed land cover, compare the trends with two Landsat products (JRC Global Surface Water,
@@ -88,7 +88,7 @@ The stage-by-stage inputs and outputs are listed in `RUN_ORDER.md`.
 | Hotspot categories | ESRI emerging-hotspot categories (90% of years = 19 of 21 maps), Persistent Hot Spot override for permanent water (mean frequency >= 90%) |
 | Population exposure | WorldPop 2024 residents within 1 km of a changing hotspot pixel |
 | Facility exposure | facility within 1.5 km of a changing hotspot pixel |
-| Projection | significant pixel trends extended linearly from the 2015-2024 baseline to 2034 and 2044 |
+| Projection | significant pixel trends extended linearly from the 2003-2024 baseline to 2044 |
 
 ## Code layout
 
