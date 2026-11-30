@@ -1,0 +1,87 @@
+"""Copy the supplementary tables (S1 to S9) from their source outputs into <root>/outputs_v2/supplement/ under the names
+used by the figure scripts and the Supplementary Information (see RUN_ORDER.md for the mapping to table numbers).
+A copy is replaced only when its content differs from the source; missing sources are listed and skipped."""
+import os, shutil, hashlib
+# Root folder of the input data and outputs (layout in README.md). Set GULF_HOTSPOT_ROOT, otherwise <repository>/data_root is used.
+GULF_ROOT = os.environ.get("GULF_HOTSPOT_ROOT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data_root"))
+O = f"{GULF_ROOT}/outputs_v2"; S = f"{O}/supplement"
+MAP = {
+ "FigS10_both_worsened_map.png": "exposure/classification/svi_temporal/fig_both_worsened_map.png",
+ "FigS11_validation_sentinel2.png": "validation_imagery/fig_validation_summary.png",
+ "FigS12_validation_sentinel1.png": "validation_imagery/fig_validation_sentinel1.png",
+ "FigS13_validation_naip.png": "validation_imagery/fig_validation_naip.png",
+ "FigS1_reliability_map.png": "reliability/fig_reliability_map.png",
+ "FigS2_reliability_by_state_year.png": "reliability/fig_reliability_by_state_year.png",
+ "FigS3_2023_anomaly_map.png": "sensitivity/fig_2023_anomaly_map.png",
+ "FigS4_daily_water_fraction_2021_2024.png": "sensitivity/fig_daily_water_fraction_2021_2024.png",
+ "FigS5_state_mean_frequency.png": "sensitivity/fig_state_mean_frequency_timeseries.png",
+ "FigS6_sen_slope_all_pixels.png": "slope_products/fig_slope_map.png",
+ "FigS7_slope_distributions.png": "slope_products/fig_slope_hist_by_state.png",
+ "FigS8_jrc_agreement.png": "sensitivity/jrc_monthly/fig_jrc_agreement.png",
+ "FigS8b_jrc_yearly_extent_agreement.png": "sensitivity/jrc/fig_jrc_agreement.png",
+ "FigS9_svi_change_by_category.png": "exposure/classification/svi_temporal/fig_svi_change_by_category.png",
+ "S1_landfall_interpolated_share.csv": "sensitivity/landfall_interpolated_share.csv",
+ "S1_low_observation_years.csv": "sensitivity/low_obs_year_sensitivity.csv",
+ "S1_observed_days_by_county_year.csv": "sensitivity/evidence_2023/observed_days_by_county_year.csv",
+ "S1_observed_days_only_vs_gapfilled_2003_2022.csv": "sensitivity/obsonly_vs_filled_summary.csv",
+ "S1_reliability_by_county.csv": "reliability/reliability_by_county.csv",
+ "S1_reliability_by_state_year.csv": "reliability/reliability_by_state_year.csv",
+ "S1_reliability_trend_by_state.csv": "reliability/reliability_trend_by_state.csv",
+ "S1_season_sensitivity.csv": "sensitivity/season_sensitivity_summary.csv",
+ "S2_county_anomaly_2023.csv": "sensitivity/county_anomaly_2023.csv",
+ "S2_monthly_anomaly_2021_2024.csv": "sensitivity/monthly_anomaly_2021_2024.csv",
+ "S2_permanent_water_by_tile_year.csv": "sensitivity/evidence_2023/permanent_water_by_tile_year.csv",
+ "S2_permanent_water_pixels_by_county.csv": "sensitivity/evidence_2023/permanent_water_pixels_2021_2024.csv",
+ "S2_tide_tide_8725110.csv": "sensitivity/evidence_2023/tide_8725110.csv",
+ "S2_tide_tide_8726520.csv": "sensitivity/evidence_2023/tide_8726520.csv",
+ "S2_tide_tide_8761724.csv": "sensitivity/evidence_2023/tide_8761724.csv",
+ "S2_tide_tide_8771450.csv": "sensitivity/evidence_2023/tide_8771450.csv",
+ "S3_protocol_comparison.csv": "EHA/protocol_comparison.csv",
+ "S4_landcover_of_trending_pixels.csv": "sensitivity/trend_pixels_landcover_by_state.csv",
+ "S4_slope_distribution_by_category.csv": "slope_products/slope_distribution_by_category.csv",
+ "S4_slope_distribution_by_state.csv": "slope_products/slope_distribution_by_state.csv",
+ "S4_state_mean_frequency_timeseries.csv": "sensitivity/state_mean_frequency_timeseries.csv",
+ "S5_facilities_newly_exposed_2044.csv": "exposure/classification/projection/facilities_newly_exposed_2044.csv",
+ "S5_facility_exposure_all.csv": "exposure/classification/energy/facility_exposure_all.csv",
+ "S6_window_sensitivity_classification.csv": "sensitivity/eha_window_sensitivity.csv",
+ "S6_window_sensitivity_pixel_trends.csv": "sensitivity/trend_window_sensitivity_pixels.csv",
+ "S7_glad_epochs_vs_gwp_by_county.csv": "sensitivity/glad_monthly/glad_epochs_vs_gwp_by_county.csv",
+ "S7_glad_epochs_vs_gwp_by_state.csv": "sensitivity/glad_monthly/glad_epochs_vs_gwp_by_state.csv",
+ "S7_glad_vs_categories_by_state.csv": "sensitivity/glad/glad_vs_categories_by_state.csv",
+ "S7_glad_vs_trends_by_state.csv": "sensitivity/glad/glad_vs_trends_by_state.csv",
+ "S7_gwp_vs_jrc_by_state.csv": "sensitivity/jrc/gwp_vs_jrc_by_state.csv",
+ "S7_gwp_vs_jrc_monthly_by_state.csv": "sensitivity/jrc_monthly/gwp_vs_jrc_monthly_by_state.csv",
+ "S7_jrc_monthly_all_pixels_by_state.csv": "sensitivity/jrc_monthly/jrc_monthly_all_pixels_by_state.csv",
+ "S7_jrc_monthly_net_balance_by_state.csv": "sensitivity/jrc_monthly/jrc_monthly_net_balance_by_state.csv",
+ "S7_jrc_monthly_regional_series.csv": "sensitivity/jrc_monthly/jrc_monthly_regional_series.csv",
+ "S7_jrc_monthly_vs_categories_by_state.csv": "sensitivity/jrc_monthly/jrc_monthly_vs_categories_by_state.csv",
+ "S7_jrc_monthly_vs_gwp_by_county.csv": "sensitivity/jrc_monthly/jrc_monthly_vs_gwp_by_county.csv",
+ "S7_jrc_monthly_vs_gwp_by_state.csv": "sensitivity/jrc_monthly/jrc_monthly_vs_gwp_by_state.csv",
+ "S7_jrc_vs_categories_by_state.csv": "sensitivity/jrc/jrc_vs_categories_by_state.csv",
+ "S7_jrc_vs_gwp_all_pixels_by_state.csv": "sensitivity/jrc/jrc_vs_gwp_all_pixels_by_state.csv",
+ "S7_jrc_vs_gwp_by_county.csv": "sensitivity/jrc/jrc_vs_gwp_by_county.csv",
+ "S7_jrc_vs_gwp_by_state.csv": "sensitivity/jrc/jrc_vs_gwp_by_state.csv",
+ "S7_jrc_vs_gwp_net_balance_by_state.csv": "sensitivity/jrc/jrc_vs_gwp_net_balance_by_state.csv",
+ "S7_regional_mean_series_jrc_gwp.csv": "sensitivity/jrc/regional_mean_series_jrc_gwp.csv",
+ "S7_trends_vs_glad_by_state.csv": "sensitivity/glad/trends_vs_glad_by_state.csv",
+ "S8_naip_summary_by_stratum.csv": "validation_imagery/naip_summary_by_stratum.csv",
+ "S8_s1_paired_by_stratum.csv": "validation_imagery/s1_paired_by_stratum.csv",
+ "S8_s1_paired_db_by_stratum.csv": "validation_imagery/s1_paired_db_by_stratum.csv",
+ "S8_s1_summary_by_observed.csv": "validation_imagery/s1_summary_by_observed.csv",
+ "S8_s1_summary_by_stratum.csv": "validation_imagery/s1_summary_by_stratum.csv",
+ "S8_s2_paired_summary_by_stratum.csv": "validation_imagery/paired_summary_by_stratum.csv",
+ "S8_s2_paired_verdicts_by_pixel.csv": "validation_imagery/paired_verdicts_by_pixel.csv",
+ "S8_s2_validation_summary.csv": "validation_imagery/validation_summary.csv",
+ "S8_sample.csv": "validation_imagery/sample.csv",
+ "S9_both_worsened_summary.csv": "exposure/classification/svi_temporal/both_worsened_summary.csv",
+ "S9_svi_change_by_category.csv": "exposure/classification/svi_temporal/svi_change_by_category.csv",
+ "S9_svi_first_last_by_category.csv": "exposure/classification/svi_temporal/svi_first_last_by_category.csv",
+ "S9_trend_vs_svi_change_correlation_all_pixels.csv": "exposure/classification/svi_temporal/trend_vs_dsvi_correlation.csv",
+}
+def md5(p): return hashlib.md5(open(p, "rb").read()).hexdigest()
+changed = []
+for dst, src in MAP.items():
+    s, d = f"{O}/{src}", f"{S}/{dst}"
+    if not os.path.exists(s): print("MISSING SOURCE", src); continue
+    if not os.path.exists(d) or md5(s) != md5(d): shutil.copy(s, d); changed.append(dst)
+print(f"{len(changed)} supplement copies refreshed:", ", ".join(changed))
