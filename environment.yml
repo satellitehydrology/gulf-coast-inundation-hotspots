@@ -1,0 +1,20 @@
+# Software environment of the analysis (versions of the environment used for the paper).
+# Create with: conda env create -f environment.yml
+name: gulf-hotspots
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy=1.26.4
+  - pandas=2.3.3
+  - scipy=1.13.1
+  - matplotlib=3.8.4
+  - geopandas=1.0.1
+  - shapely=2.1.1
+  - pyproj=3.6.1        # coordinate transformations used by geopandas
+  - pyogrio=0.10.0      # vector file I/O backend of geopandas (shapefile, GeoPackage, GeoJSON)
+  - rasterio=1.4.3
+  - zarr=2.18.3         # zarr 2 API (DirectoryStore, Blosc); zarr 3 is not compatible
+  - numcodecs=0.13.1    # compressors of the zarr stores
+  - xarray=2023.12.0
+  - requests=2.32.5
